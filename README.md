@@ -1,5 +1,3 @@
-Thanks for sharing the updated version! Here's a concise breakdown of what this code does, tailored to your style and goals:
-
 ---
 
 ## 🧠 Purpose
