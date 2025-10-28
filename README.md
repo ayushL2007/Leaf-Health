@@ -38,7 +38,7 @@ def load_dataset(path)
  
 def build_model()
 - [Click Here](https://www.sciencedirect.com/science/article/pii/S2590123024020279#:~:text=Leaf%20disease%20detection%20plays%20a,and%20SVM%20for%20hyperspectral%20images.) for more info
-A simple CNN:
+#### A simple CNN:
 - Input: `(128, 128, 1)` edge maps
 - Layers: Conv2D → MaxPooling → Conv2D → MaxPooling → Flatten → Dense → Output
 - Output: Sigmoid for binary classification
