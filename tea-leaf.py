@@ -60,12 +60,11 @@ def predict_likelihood(image_path: str):
     edges = tf.image.sobel_edges(img_array)
     edges = tf.reduce_mean(edges, axis=-1)
     
-
-    score_healthy = model_healthy.predict(edges)[0][0]
-
+    score = model_healthy.predict(edges)[0][0]
 
 
-    percent_blistered = score_healthy * 100
+
+    percent_blistered = score * 100
 
     return {
         "Healthy likelihood (%)": round(100-percent_blistered, 2),
@@ -74,7 +73,7 @@ def predict_likelihood(image_path: str):
 
 if __name__ == "__main__":
     # Load datasets(for more info check funcs' comment)
-    healthy_ds = load_dataset("C:\\Users\\ayush\\OneDrive\\Desktop\\data")
+    healthy_ds = load_dataset("\data")#edit this as intended
 
     # Train models
     model_healthy = build_model()
@@ -82,16 +81,9 @@ if __name__ == "__main__":
     model_healthy.fit(healthy_ds, epochs=10)
 
     print("ENTER E OR CTRL+C/Z TO EXIT")
-    # while (True):
-    #     test_image_path = input("Enter Image Path : ")
-    #     if(test_image_path=="E"):
-    #         exit()
-    #     print("\n", predict_likelihood(test_image_path))
-
-    for i in range(1,11):
-        path = "C:\\Users\\ayush\\Downloads\\Test_leafs 00\\Test_leaf 0"
-        path += str(i) + ".jpg"
-        print(path)
-        probablity = predict_likelihood(path)
-        print(probablity)
+    while (True):
+        test_image_path = input("Enter Image Path : ")
+        if(test_image_path=="E"):
+            exit()
+        print("\n", predict_likelihood(test_image_path))
 
